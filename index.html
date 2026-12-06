@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#241318">
+  <meta name="description" content="A pocket-sized dice roller for your next adventure. Works offline after your first visit.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="O’rin’s Dice">
+  <title>O’rin’s Dice Roller: Pocket Edition</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <p class="eyebrow">A little luck. A grand adventure.</p>
+      <h1>O’rin’s <span>Dice Roller</span></h1>
+      <p class="edition">POCKET EDITION <span>✦</span> V0.1</p>
+    </header>
+
+    <section class="result-panel" aria-label="Roll result">
+      <p id="roll-label" class="eyebrow">Your adventure awaits</p>
+      <div class="result" id="result" aria-hidden="true">—</div>
+      <p id="message">Choose a die. Tempt fate.</p>
+      <p id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+    </section>
+
+    <section aria-labelledby="dice-heading">
+      <div class="section-heading"><h2 id="dice-heading">Pick your die</h2><span>Tap to roll</span></div>
+      <div class="dice-grid">
+        <button type="button" data-sides="4" aria-label="Roll a four-sided die">d4<small>4 sides</small></button>
+        <button type="button" data-sides="6" aria-label="Roll a six-sided die">d6<small>6 sides</small></button>
+        <button type="button" data-sides="8" aria-label="Roll an eight-sided die">d8<small>8 sides</small></button>
+        <button type="button" data-sides="10" aria-label="Roll a ten-sided die">d10<small>10 sides</small></button>
+        <button type="button" data-sides="12" aria-label="Roll a twelve-sided die">d12<small>12 sides</small></button>
+        <button type="button" data-sides="20" aria-label="Roll a twenty-sided die">d20<small>20 sides</small></button>
+        <button type="button" data-sides="100" class="percentile" aria-label="Roll a hundred-sided die">d100<small>Percentile · 1–100</small></button>
+      </div>
+    </section>
+
+    <section class="history-section" aria-labelledby="history-heading">
+      <div class="section-heading"><h2 id="history-heading">Recent rolls</h2><span>Last five</span></div>
+      <ol id="history"><li class="empty">No rolls yet. Every quest starts somewhere.</li></ol>
+    </section>
+    <footer>Made for the table. Ready for the road.<p id="offline-status">Offline ready after your first visit.</p></footer>
+  </main>
+</body>
+</html>
